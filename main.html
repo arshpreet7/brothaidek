@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script src="main.js"></script>
+  <title>Yes or No App</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: 'Pacifico', cursive;
+      margin-top: 100px;
+      background-color: #E6E6FA;
+    }
+    #container {
+      position: relative;
+      height: 300px;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 20px;
+      margin: 20px;
+      position: absolute;
+      color: black;
+      font-family: 'Pacifico', cursive;
+      background-color: white;     
+    }
+    #yesBtn {
+      left: 65%;
+      transform: translateX(-50%);
+      top: 100px;
+    }
+    #noBtn
+    {
+        left: 35%;
+      transform: translateX(-50%);
+      top: 100px;
+    }
+
+    .falling {
+      position: fixed;
+      top: -50px;
+      font-size: 30px;
+      animation: fall 3s linear forwards;
+      pointer-events: none;
+    }
+    @keyframes fall {
+      to {
+        top: 100vh;
+        opacity: 0;
+      }
+    } 
+  </style>
+</head>
+<body id="bowdy">
+  
+  <h1 id="ly">date?</h1>
+  <div id="container">
+    <button id="yesBtn" onclick="clique()">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const container = document.getElementById('container');
+
+    // Function to move the No button randomly within the container
+    noBtn.addEventListener('mouseover', () => {
+      const maxX = container.clientWidth - noBtn.offsetWidth;
+      const maxY = container.clientHeight - noBtn.offsetHeight;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      noBtn.style.left = `${randomX}px`;
+      noBtn.style.top = `${randomY}px`;
+    });
+
+    // Yes button alert
+    function clique()
+    {
+        const items = ['❤️', '💗', '❤️‍🔥', '🥰', '😍', '💕', '💖', '💟'];
+        document.getElementById('ly').textContent = "AWWW I LOBE YOU!";
+        document.body.style.backgroundColor = "#FF6F61";
+        document.getElementById('yesBtn').style.backgroundColor = "#000000";
+        document.getElementById('yesBtn').style.color = "#FFFFFF";
+        document.getElementById('noBtn').style.backgroundColor = "#000000";
+        document.getElementById('noBtn').style.color = "#FFFFFF";
+        for (let i = 0; i < 20; i++) {
+        const heart = document.createElement('div');
+        heart.textContent = items[Math.floor(Math.random() * items.length)];
+        heart.classList.add('falling');
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (2 + Math.random() * 2) + 's';
+        document.body.appendChild(heart);
+
+        // Remove after animation ends
+        setTimeout(() => heart.remove(), 4000);
+      }
+    }
+
+   
+  </script>
+</body>
+</html>
